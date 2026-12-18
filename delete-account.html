@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Delete Account · Karigar</title>
+    <meta name="description" content="Request deletion of your Karigar account and associated data. We process all requests within 30 days." />
+    <meta name="theme-color" content="#002D84" />
+    <meta name="robots" content="index, follow" />
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+    <link rel="apple-touch-icon" href="assets/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/styles.css" />
+    <style>
+        .page-header {
+            background:
+                radial-gradient(900px 400px at 80% -20%, rgba(255, 193, 7, 0.28), transparent 60%),
+                radial-gradient(700px 360px at -10% 20%, rgba(0, 45, 132, 0.14), transparent 60%),
+                linear-gradient(180deg, #eef3fb 0%, #fffcf5 100%);
+            padding: 64px 0 36px;
+            text-align: center;
+        }
+        .page-header .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 14px;
+            background: #ffe4e4;
+            color: #b91c1c;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 13px;
+            margin-bottom: 14px;
+        }
+        .page-header h1 { font-size: 44px; color: var(--ink); margin: 4px 0 12px; font-weight: 800; }
+        .page-header p { color: var(--muted); max-width: 660px; margin: 0 auto; font-size: 17px; }
+        .layout {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 32px;
+            max-width: var(--max);
+            margin: 0 auto 60px;
+            padding: 0 22px;
+        }
+        .panel {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-sm);
+        }
+        .panel h2 { margin: 0 0 10px; font-size: 22px; color: var(--ink); }
+        .panel h3 { margin: 22px 0 8px; font-size: 16px; color: var(--ink); }
+        .panel p, .panel li { font-size: 15px; color: #2a3247; }
+        .method {
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 22px;
+            margin-bottom: 18px;
+            background: #fcfdff;
+        }
+        .method-head { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+        .method-num {
+            width: 36px; height: 36px; border-radius: 10px;
+            background: var(--brand); color: #fff; font-weight: 700;
+            display: grid; place-items: center;
+        }
+        .method h3 { margin: 0; font-size: 17px; }
+        .steps-list { counter-reset: stp; list-style: none; padding: 0; margin: 8px 0 0; }
+        .steps-list li {
+            counter-increment: stp;
+            position: relative;
+            padding-left: 32px;
+            margin-bottom: 10px;
+            font-size: 14.5px;
+        }
+        .steps-list li::before {
+            content: counter(stp);
+            position: absolute; left: 0; top: 1px;
+            width: 22px; height: 22px;
+            background: var(--brand-soft); color: var(--brand);
+            border-radius: 50%; display: grid; place-items: center;
+            font-weight: 700; font-size: 12px;
+        }
+        .email-block {
+            background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+            color: #fff;
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-top: 18px;
+        }
+        .email-block .label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.85; }
+        .email-block .em { font-size: 19px; font-weight: 700; margin: 4px 0 14px; word-break: break-all; }
+        .copy-row { display: flex; gap: 10px; flex-wrap: wrap; }
+        .copy-row .btn { background: var(--gold); color: var(--brand-dark) !important; }
+        .copy-row .btn.ghost { background: transparent; color: #fff !important; border: 2px solid rgba(255,255,255,0.6); }
+        .data-list { display: grid; gap: 10px; margin: 14px 0 0; }
+        .data-row {
+            display: flex; align-items: flex-start; gap: 12px;
+            padding: 12px 14px; background: #fff;
+            border: 1px solid var(--border); border-radius: 12px;
+        }
+        .badge { font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; flex-shrink: 0; }
+        .badge.del { background: #fee2e2; color: #b91c1c; }
+        .badge.keep { background: #fef3c7; color: #92400e; }
+        .data-row .desc strong { display: block; margin-bottom: 2px; }
+        .data-row .desc span { color: var(--muted); font-size: 13px; }
+        .callout {
+            background: #fff8e6;
+            border-left: 4px solid #f5b400;
+            padding: 14px 18px;
+            border-radius: 8px;
+            margin: 18px 0 0;
+            font-size: 14px;
+            color: #5a4500;
+        }
+        .faq-section { background: #fff; padding: 80px 0; border-top: 1px solid var(--border); }
+        .faq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+        .faq-item {
+            background: #f7fafd;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px 22px;
+        }
+        .faq-item summary { cursor: pointer; font-weight: 600; color: var(--ink); list-style: none; }
+        .faq-item summary::-webkit-details-marker { display: none; }
+        .faq-item p { margin: 12px 0 0; color: var(--muted); font-size: 14.5px; }
+        @media (max-width: 1000px) {
+            .layout { grid-template-columns: 1fr; }
+            .faq-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 600px) {
+            .page-header h1 { font-size: 32px; }
+            .panel { padding: 24px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="nav">
+        <div class="container nav-inner">
+            <a href="index.html" class="brand">
+                <img src="assets/logo.png" alt="Karigar logo" />
+                <span class="brand-name">Karigar</span>
+            </a>
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html#features">Features</a>
+                <a href="index.html#how">How it works</a>
+                <a href="privacy-policy.html">Privacy</a>
+                <a href="delete-account.html">Delete Account</a>
+                <a href="https://play.google.com/store/apps/details?id=com.karigarpro.pro" class="btn" target="_blank" rel="noopener noreferrer">Get the App</a>
+            </nav>
+            <button class="hamburger" aria-label="Toggle menu" onclick="document.getElementById('navLinks').classList.toggle('open')">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <span class="eyebrow">Account &amp; Data Deletion</span>
+            <h1>Delete your Karigar account</h1>
+            <p>
+                You can delete your Karigar account and the cloud data tied to it at any time.
+                All deletion requests are processed within <strong>30 days</strong>.
+            </p>
+        </div>
+    </section>
+
+    <div class="layout">
+        <div class="panel">
+            <h2>How to request deletion</h2>
+            <p style="color: var(--muted); margin-top: 4px;">Choose the option that works best for you.</p>
+
+            <div class="method">
+                <div class="method-head">
+                    <div class="method-num">1</div>
+                    <h3>Sign out and clear data on your phone</h3>
+                </div>
+                <p style="margin: 0; color: var(--muted);">This removes the session and anything stored only on the device. It does not delete the cloud account by itself.</p>
+                <ol class="steps-list">
+                    <li>Open <strong>Karigar</strong> on your phone.</li>
+                    <li>Go to <strong>Profile</strong> and sign out if you are logged in.</li>
+                    <li>In Android Settings → Apps → Karigar → <strong>Storage</strong> → <strong>Clear data</strong>, or uninstall the app.</li>
+                </ol>
+            </div>
+
+            <div class="method">
+                <div class="method-head">
+                    <div class="method-num">2</div>
+                    <h3>Request cloud account deletion by email</h3>
+                </div>
+                <p style="margin: 0; color: var(--muted);">If you signed in with your mobile number, email us so we can delete the account, bookings, chat, and uploaded files.</p>
+                <div class="email-block">
+                    <div class="label">Send your request to</div>
+                    <div class="em">pktiwari110487@gmail.com</div>
+                    <div style="font-size: 14px; opacity: 0.92; margin-bottom: 14px;">
+                        Subject: <strong>Delete my Karigar account</strong><br />
+                        Include: the mobile number you used to sign in, and whether you are a customer, a karigar, or both.
+                    </div>
+                    <div class="copy-row">
+                        <a class="btn" href="mailto:pktiwari110487@gmail.com?subject=Delete%20my%20Karigar%20account&body=Hello%20Karigar%20Team%2C%0A%0AI%20would%20like%20to%20delete%20my%20account%20and%20all%20associated%20data.%0A%0ARegistered%20mobile%20number%3A%20%0AI%20use%20the%20app%20as%3A%20customer%20%2F%20karigar%0AName%20on%20the%20profile%3A%20%0A%0AThank%20you.">Compose Email</a>
+                        <button class="btn ghost" id="copyBtn" type="button">Copy Email Address</button>
+                    </div>
+                </div>
+                <div class="callout">
+                    To protect your account, we may confirm the request using the registered mobile number before we delete it.
+                </div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>What happens when you delete</h2>
+            <h3>Data we delete</h3>
+            <div class="data-list">
+                <div class="data-row">
+                    <span class="badge del">Deleted</span>
+                    <div class="desc"><strong>Account &amp; mobile number</strong><span>Firebase authentication record and profile phone.</span></div>
+                </div>
+                <div class="data-row">
+                    <span class="badge del">Deleted</span>
+                    <div class="desc"><strong>Profile &amp; photos</strong><span>Display name, profile photo, and favourites.</span></div>
+                </div>
+                <div class="data-row">
+                    <span class="badge del">Deleted</span>
+                    <div class="desc"><strong>Bookings, chat &amp; voice notes</strong><span>Job details, messages, and audio tied to your account.</span></div>
+                </div>
+                <div class="data-row">
+                    <span class="badge del">Deleted</span>
+                    <div class="desc"><strong>Karigar documents</strong><span>Verification files (such as Aadhaar or PAN images), work gallery, and live location pings.</span></div>
+                </div>
+            </div>
+
+            <h3>Data we may retain (briefly)</h3>
+            <div class="data-list">
+                <div class="data-row">
+                    <span class="badge keep">Retained</span>
+                    <div class="desc"><strong>Encrypted backups</strong><span>Removed from backups within 30 days.</span></div>
+                </div>
+                <div class="data-row">
+                    <span class="badge keep">Retained</span>
+                    <div class="desc"><strong>Anonymized reviews</strong><span>A rating may stay on a profile without your name or photo.</span></div>
+                </div>
+                <div class="data-row">
+                    <span class="badge keep">Retained</span>
+                    <div class="desc"><strong>Records required by law</strong><span>Only if we must keep them for safety, fraud, or a legal duty.</span></div>
+                </div>
+            </div>
+
+            <div class="callout">
+                Deletion is permanent and cannot be undone. Open jobs should be finished or cancelled before you request deletion so the other person is not left mid-visit.
+            </div>
+        </div>
+    </div>
+
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="section-title">Frequently asked questions</h2>
+            <div class="faq-grid">
+                <details class="faq-item">
+                    <summary>How long does deletion take?</summary>
+                    <p>Email requests are confirmed within 1–2 business days. Full permanent deletion is completed within 30 days.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>What if I only browsed without signing in?</summary>
+                    <p>No cloud account exists. Clear app data or uninstall to remove the service area and other information stored on your phone.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Can I recover my account after deletion?</summary>
+                    <p>No. Deletion is permanent. Signing in again with the same number creates a fresh account with no past bookings or profile.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>I registered as a karigar. Are my documents deleted too?</summary>
+                    <p>Yes. Identity document images, portfolio photos, and your public work profile are removed with the account. Tell us in the email that you registered as a karigar.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Can I export my data first?</summary>
+                    <p>Email <a href="mailto:pktiwari110487@gmail.com">pktiwari110487@gmail.com</a> with subject "Export my data" and we will respond within 30 days.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Where is the privacy policy?</summary>
+                    <p>Read the full <a href="privacy-policy.html">Privacy Policy</a> for what we collect, who we share it with, and how long we keep it.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="copyright">&copy; <span id="year">2026</span> Karigar. All rights reserved. · <a href="privacy-policy.html">Privacy Policy</a></div>
+        </div>
+    </footer>
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+        document.getElementById("copyBtn").addEventListener("click", function () {
+            var email = "pktiwari110487@gmail.com";
+            var btn = document.getElementById("copyBtn");
+            function done() {
+                btn.textContent = "Copied!";
+                setTimeout(function () { btn.textContent = "Copy Email Address"; }, 2000);
+            }
+            function fallback() {
+                var ta = document.createElement("textarea");
+                ta.value = email;
+                ta.setAttribute("readonly", "");
+                ta.style.position = "fixed";
+                ta.style.left = "-9999px";
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand("copy"); done(); } catch (e) {}
+                document.body.removeChild(ta);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(email).then(done).catch(fallback);
+            } else {
+                fallback();
+            }
+        });
+    </script>
+</body>
+</html>

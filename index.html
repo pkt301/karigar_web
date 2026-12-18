@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Karigar · Har Kaam Ke Liye Sahi Karigar</title>
+    <meta name="description" content="Karigar connects you with nearby home-service professionals — plumbers, electricians, carpenters, painters, and more. Book verified karigars in English or Hindi." />
+    <meta name="theme-color" content="#002D84" />
+    <meta property="og:title" content="Karigar · Har Kaam Ke Liye Sahi Karigar" />
+    <meta property="og:description" content="Find and book trusted nearby karigars for plumbing, electrical, carpentry, painting, and more." />
+    <meta property="og:image" content="assets/logo.png" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+    <link rel="apple-touch-icon" href="assets/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/styles.css" />
+    <style>
+        .hero {
+            position: relative;
+            padding: 90px 0 80px;
+            overflow: hidden;
+            background:
+                radial-gradient(1100px 520px at 85% -10%, rgba(255, 193, 7, 0.28), transparent 60%),
+                radial-gradient(900px 500px at -10% 30%, rgba(0, 45, 132, 0.14), transparent 60%),
+                linear-gradient(180deg, #eef3fb 0%, #fffcf5 100%);
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .hero h1 {
+            font-size: 54px;
+            line-height: 1.08;
+            letter-spacing: -1.4px;
+            margin: 12px 0 18px;
+            color: var(--ink);
+            font-weight: 800;
+        }
+        .hero h1 .grad {
+            background: linear-gradient(135deg, var(--brand) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p.lead {
+            font-size: 18.5px;
+            color: var(--muted);
+            margin: 0 0 30px;
+            max-width: 560px;
+        }
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 14px;
+            background: var(--accent-soft);
+            color: #c2410c;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 13px;
+            letter-spacing: 0.04em;
+        }
+        .eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); display: inline-block; }
+        .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 540px;
+        }
+        .phone {
+            position: relative;
+            width: 280px;
+            max-width: 100%;
+            border-radius: 38px;
+            background: #0f172a;
+            padding: 12px;
+            box-shadow: var(--shadow-lg);
+            transform: rotate(-3deg);
+            transition: transform 0.5s ease;
+        }
+        .phone:hover { transform: rotate(0deg) translateY(-4px); }
+        .phone .screen {
+            border-radius: 28px;
+            overflow: hidden;
+            background: #fff;
+            min-height: 480px;
+            position: relative;
+        }
+        .phone .screen-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .phone .screen-content {
+            position: relative;
+            z-index: 1;
+            padding: 28px 18px;
+            text-align: center;
+        }
+        .screen-sub {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 16px;
+        }
+        .screen-cards { display: grid; gap: 10px; }
+        .screen-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.94);
+            border-radius: 16px;
+            padding: 12px 14px;
+            text-align: left;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        .screen-card .emoji { font-size: 22px; }
+        .screen-card strong { display: block; font-size: 14px; color: var(--ink); }
+        .screen-card span { font-size: 11px; color: var(--muted); font-weight: 600; }
+
+        .phone.phone-back {
+            position: absolute;
+            width: 240px;
+            top: 30px;
+            right: 5%;
+            transform: rotate(7deg);
+            opacity: 0.95;
+            z-index: 0;
+        }
+        .phone { z-index: 1; }
+
+        .float-card {
+            position: absolute;
+            background: #fff;
+            border-radius: 14px;
+            padding: 12px 16px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--ink);
+            border: 1px solid var(--border);
+            z-index: 2;
+        }
+        .float-card .ico {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            font-size: 18px;
+            color: #fff;
+        }
+        .float-card .ico.navy { background: var(--brand); }
+        .float-card .ico.green { background: var(--green); }
+        .float-card .ico.orange { background: var(--accent); }
+        .float-card .amount { color: var(--muted); font-weight: 500; font-size: 11.5px; }
+
+        .fc-1 { top: 12%; left: -4%; animation: floaty 6s ease-in-out infinite; }
+        .fc-2 { bottom: 18%; right: -2%; animation: floaty 7s ease-in-out infinite 1s; }
+        .fc-3 { bottom: 4%; left: 6%; animation: floaty 5.5s ease-in-out infinite 0.5s; }
+
+        @keyframes floaty {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .stats {
+            background: #fff;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 36px 0;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            text-align: center;
+        }
+        .stat strong { display: block; font-size: 28px; color: var(--brand); font-weight: 800; letter-spacing: -0.5px; }
+        .stat span { color: var(--muted); font-size: 14px; }
+
+        .features { background: #fff; }
+        .feat-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .feat-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .feat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+        .feat-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            font-size: 24px;
+            margin-bottom: 16px;
+        }
+        .feat-card h3 { margin: 0 0 8px; font-size: 19px; color: var(--ink); }
+        .feat-card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+        .how { background: linear-gradient(180deg, #f4f7fc 0%, #eef3fb 100%); }
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+            counter-reset: step;
+        }
+        .step {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 28px 22px;
+            position: relative;
+            box-shadow: var(--shadow-sm);
+            counter-increment: step;
+        }
+        .step::before {
+            content: counter(step);
+            position: absolute;
+            top: -18px;
+            left: 22px;
+            width: 38px;
+            height: 38px;
+            background: var(--brand);
+            color: #fff;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+            font-size: 15px;
+            box-shadow: 0 6px 14px rgba(0, 45, 132, 0.34);
+        }
+        .step h3 { margin: 12px 0 6px; font-size: 17px; color: var(--ink); }
+        .step p { margin: 0; font-size: 14.5px; color: var(--muted); }
+
+        .cta {
+            background:
+                radial-gradient(700px 320px at 20% 0%, rgba(255, 193, 7, 0.22), transparent 60%),
+                linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+            color: #fff;
+            text-align: center;
+            border-radius: 28px;
+            padding: 60px 30px;
+            margin: 60px auto;
+            max-width: calc(var(--max) - 44px);
+        }
+        .cta h2 { font-size: 34px; margin: 0 0 12px; letter-spacing: -0.6px; }
+        .cta p { font-size: 17px; opacity: 0.92; margin: 0 0 28px; }
+        .cta .btn { background: var(--gold); color: var(--brand-dark) !important; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18); }
+        .cta .btn.ghost { background: transparent; color: #fff !important; border-color: rgba(255, 255, 255, 0.7); }
+        .cta .btn.ghost:hover { background: rgba(255, 255, 255, 0.12); }
+
+        @media (max-width: 980px) {
+            .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+            .hero h1 { font-size: 40px; }
+            .hero-visual { min-height: 480px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .feat-grid { grid-template-columns: repeat(2, 1fr); }
+            .steps { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 560px) {
+            .hero { padding: 60px 0 50px; }
+            .hero h1 { font-size: 32px; }
+            .phone { width: 240px; }
+            .phone.phone-back { display: none; }
+            .feat-grid, .steps { grid-template-columns: 1fr; }
+            .cta { padding: 40px 22px; margin: 40px 16px; }
+            .cta h2 { font-size: 26px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="nav">
+        <div class="container nav-inner">
+            <a href="index.html" class="brand">
+                <img src="assets/logo.png" alt="Karigar logo" />
+                <span class="brand-name">Karigar</span>
+            </a>
+            <nav class="nav-links" id="navLinks">
+                <a href="#features">Features</a>
+                <a href="#how">How it works</a>
+                <a href="privacy-policy.html">Privacy</a>
+                <a href="delete-account.html">Delete Account</a>
+                <a href="https://play.google.com/store/apps/details?id=com.karigarpro.pro" class="btn" target="_blank" rel="noopener noreferrer">Get the App</a>
+            </nav>
+            <button class="hamburger" aria-label="Toggle menu" onclick="document.getElementById('navLinks').classList.toggle('open')">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <span class="eyebrow"><span class="dot"></span> Har Kaam Ke Liye Sahi Karigar</span>
+                <h1>Trusted home services, <span class="grad">booked nearby.</span></h1>
+                <p class="lead">
+                    Find plumbers, electricians, carpenters, painters, and more.
+                    Browse profiles, book a time, chat with your karigar, and track the job — in English or Hindi.
+                </p>
+                <div class="hero-cta">
+                    <a href="https://play.google.com/store/apps/details?id=com.karigarpro.pro" class="btn accent" target="_blank" rel="noopener noreferrer">Download for Android</a>
+                    <a href="#features" class="btn ghost">See features</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="phone phone-back">
+                    <div class="screen">
+                        <img class="screen-bg" src="assets/hero-bg.jpg" alt="" />
+                        <div class="screen-content" style="padding-top: 220px;">
+                            <div class="screen-cards">
+                                <div class="screen-card">
+                                    <span class="emoji">⚡</span>
+                                    <div><strong>Electrician nearby</strong><span>Verified · ready today</span></div>
+                                </div>
+                                <div class="screen-card">
+                                    <span class="emoji">🔧</span>
+                                    <div><strong>Plumber</strong><span>Reviews &amp; rates on the profile</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="phone">
+                    <div class="screen" style="background: linear-gradient(180deg, #fff 0%, #eef3fb 100%);">
+                        <div class="screen-content">
+                            <img class="hero-logo" src="assets/logo.png" alt="Karigar" />
+                            <p class="screen-sub">Popular services</p>
+                            <div class="screen-cards">
+                                <div class="screen-card">
+                                    <span class="emoji">🔨</span>
+                                    <div><strong>Carpenter</strong><span>Furniture · fittings · repair</span></div>
+                                </div>
+                                <div class="screen-card">
+                                    <span class="emoji">🎨</span>
+                                    <div><strong>Painter</strong><span>Walls · touch-ups · full rooms</span></div>
+                                </div>
+                                <div class="screen-card">
+                                    <span class="emoji">🧱</span>
+                                    <div><strong>Mistri &amp; tiles</strong><span>Masonry and tile fitting</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="float-card fc-1">
+                    <div class="ico navy">✓</div>
+                    <div>
+                        Verified workers
+                        <div class="amount">Documents reviewed</div>
+                    </div>
+                </div>
+                <div class="float-card fc-2">
+                    <div class="ico green">📅</div>
+                    <div>
+                        Book instantly
+                        <div class="amount">Date, time &amp; address</div>
+                    </div>
+                </div>
+                <div class="float-card fc-3">
+                    <div class="ico orange">📍</div>
+                    <div>
+                        Live tracking
+                        <div class="amount">See the karigar en route</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats" style="padding: 36px 0;">
+        <div class="container stats-grid">
+            <div class="stat"><strong>10 trades</strong><span>From plumber to AC repair</span></div>
+            <div class="stat"><strong>Nearby</strong><span>Matched to your area</span></div>
+            <div class="stat"><strong>2 languages</strong><span>English &amp; Hindi</span></div>
+            <div class="stat"><strong>Direct</strong><span>Book the karigar you choose</span></div>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">Everything you need to get the job done</h2>
+            <p class="section-sub">Customers find help fast. Karigars get nearby jobs, a working calendar, and a profile customers can book.</p>
+            <div class="feat-grid">
+                <div class="feat-card">
+                    <div class="feat-icon" style="background:#E8EEF8;">🏠</div>
+                    <h3>Home services</h3>
+                    <p>Mistri, carpenter, painter, labour, electrician, plumber, tiles fitter, welder, cleaner, and AC repair — all in one app.</p>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-icon" style="background:#FFF3E0;">📍</div>
+                    <h3>Nearby matching</h3>
+                    <p>Set your service area and see karigars who work around you, with ratings, rates, and a short pitch on every card.</p>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-icon" style="background:#FEF3C7;">🛡️</div>
+                    <h3>Verified karigars</h3>
+                    <p>Workers register with profile details and identity documents. Admins review applications before a karigar is marked verified.</p>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-icon" style="background:#DCFCE7;">📅</div>
+                    <h3>Book a slot</h3>
+                    <p>Pick a date and time from the karigar’s working calendar, add the address, and confirm. Optional voice note for the job.</p>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-icon" style="background:#E0F2FE;">💬</div>
+                    <h3>Chat &amp; live job</h3>
+                    <p>Message your karigar, follow the job on a map while they are on the way, and start work with a one-time code.</p>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-icon" style="background:#F3E8FF;">⭐</div>
+                    <h3>Reviews &amp; Hindi</h3>
+                    <p>Rate the visit when it is done. Switch the app between English and Hindi anytime from your profile.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="how" id="how">
+        <div class="container">
+            <h2 class="section-title">Get started in 4 easy steps</h2>
+            <p class="section-sub">Find a karigar for a job at home, or register and take work in your area.</p>
+            <div class="steps">
+                <div class="step">
+                    <h3>Set your area</h3>
+                    <p>Search an address or use your location so the app can show karigars near you.</p>
+                </div>
+                <div class="step">
+                    <h3>Pick a trade</h3>
+                    <p>Open a category, compare profiles, ratings, and rates, and save favourites.</p>
+                </div>
+                <div class="step">
+                    <h3>Book the visit</h3>
+                    <p>Sign in with your mobile number, choose a slot, and send the job to that karigar.</p>
+                </div>
+                <div class="step">
+                    <h3>Track &amp; review</h3>
+                    <p>Chat, watch the live job, confirm when work starts, then leave a rating.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="download" style="padding-top: 0;">
+        <div class="cta">
+            <h2>Ready to book the right karigar?</h2>
+            <p>Download Karigar on Android — for customers who need work done, and for workers who want nearby jobs.</p>
+            <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+                <a class="btn" href="https://play.google.com/store/apps/details?id=com.karigarpro.pro" target="_blank" rel="noopener noreferrer" aria-label="Download Karigar on Google Play">Download on Google Play</a>
+                <a class="btn ghost" href="mailto:pktiwari110487@gmail.com">Contact Support</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="brand" style="margin-bottom: 12px;">
+                        <img src="assets/logo.png" alt="Karigar" />
+                        <span class="brand-name" style="color:#fff;">Karigar</span>
+                    </div>
+                    <p style="margin: 0; font-size: 14.5px; color: #8896b3; max-width: 320px;">
+                        Har kaam ke liye sahi karigar. Book trusted home-service
+                        professionals near you — or register and take the work.
+                    </p>
+                </div>
+                <div>
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#how">How it works</a></li>
+                        <li><a href="https://play.google.com/store/apps/details?id=com.karigarpro.pro" target="_blank" rel="noopener noreferrer">Download</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="delete-account.html">Delete Account</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="mailto:pktiwari110487@gmail.com">pktiwari110487@gmail.com</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">&copy; <span id="year">2026</span> Karigar. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

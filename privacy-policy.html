@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Privacy Policy for Karigar — an on-demand home services app for customers and karigars in India." />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#002D84" />
+    <title>Privacy Policy · Karigar</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+    <link rel="apple-touch-icon" href="assets/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/styles.css" />
+    <style>
+        .page-header {
+            background:
+                radial-gradient(900px 400px at 80% -20%, rgba(255, 193, 7, 0.28), transparent 60%),
+                radial-gradient(700px 360px at -10% 20%, rgba(0, 45, 132, 0.14), transparent 60%),
+                linear-gradient(180deg, #eef3fb 0%, #fffcf5 100%);
+            padding: 64px 0 36px;
+            text-align: center;
+        }
+        .page-header .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 14px;
+            background: var(--brand-soft);
+            color: var(--brand-dark);
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 13px;
+            letter-spacing: 0.04em;
+            margin-bottom: 14px;
+        }
+        .page-header h1 { font-size: 44px; color: var(--ink); margin: 4px 0 12px; letter-spacing: -1px; font-weight: 800; }
+        .page-header p { color: var(--muted); max-width: 660px; margin: 0 auto; font-size: 17px; }
+        .meta-strip {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 0 22px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            transform: translateY(-18px);
+        }
+        .meta-chip {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 8px 16px;
+            font-size: 13.5px;
+            color: var(--muted);
+            box-shadow: var(--shadow-sm);
+        }
+        .meta-chip strong { color: var(--ink); margin-right: 6px; }
+        .layout {
+            max-width: var(--max);
+            margin: 20px auto 60px;
+            padding: 0 22px;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 32px;
+            align-items: start;
+        }
+        .toc {
+            position: sticky;
+            top: 92px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 22px;
+            box-shadow: var(--shadow-sm);
+        }
+        .toc h4 { margin: 0 0 14px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--brand); }
+        .toc ol { list-style: none; counter-reset: tocnum; padding: 0; margin: 0; }
+        .toc li { counter-increment: tocnum; }
+        .toc a {
+            display: block;
+            padding: 8px 12px 8px 38px;
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 10px;
+            position: relative;
+            line-height: 1.35;
+        }
+        .toc a::before {
+            content: counter(tocnum);
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 22px;
+            height: 22px;
+            background: var(--brand-soft);
+            color: var(--brand);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 11.5px;
+            font-weight: 700;
+        }
+        .toc a:hover { background: var(--brand-soft); color: var(--brand); text-decoration: none; }
+        .content { display: grid; gap: 22px; }
+        .panel {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 36px clamp(22px, 3.6vw, 44px);
+            box-shadow: var(--shadow-sm);
+        }
+        .panel h2 {
+            font-size: 24px;
+            margin: 0 0 14px;
+            color: var(--ink);
+            scroll-margin-top: 96px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .panel h2::before {
+            content: attr(data-num);
+            display: inline-grid;
+            place-items: center;
+            min-width: 34px;
+            height: 34px;
+            padding: 0 10px;
+            background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+            color: #fff;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+        .panel h3 { font-size: 16.5px; margin: 22px 0 8px; color: var(--ink); }
+        .panel p, .panel li { font-size: 15.5px; color: #2a3247; line-height: 1.7; }
+        .panel ul { padding-left: 22px; margin: 8px 0; }
+        .callout {
+            background: #fff8e6;
+            border-left: 4px solid #f5b400;
+            padding: 14px 18px;
+            border-radius: 10px;
+            margin: 18px 0 4px;
+            font-size: 14.5px;
+            color: #5a4500;
+        }
+        .callout.info { background: var(--brand-soft); border-left-color: var(--brand); color: #1c3a78; }
+        .svc-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 12px 0 8px;
+            font-size: 14.5px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+        .svc-table th, .svc-table td {
+            text-align: left;
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+        .svc-table tr:last-child td { border-bottom: none; }
+        .svc-table th { background: #f1f5fb; font-weight: 600; color: var(--ink); font-size: 13.5px; }
+        .contact-card {
+            background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+            color: #fff;
+            border-radius: var(--radius-lg);
+            padding: 28px 32px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+        }
+        .contact-card h3 { color: #fff; margin: 0 0 6px; font-size: 20px; }
+        .contact-card p { color: rgba(255, 255, 255, 0.88); margin: 0; font-size: 15px; }
+        .contact-card .btn { background: var(--gold); color: var(--brand-dark) !important; }
+        @media (max-width: 980px) {
+            .layout { grid-template-columns: 1fr; }
+            .toc { position: static; order: -1; }
+            .toc ol { columns: 2; column-gap: 18px; }
+        }
+        @media (max-width: 600px) {
+            .page-header h1 { font-size: 32px; }
+            .toc ol { columns: 1; }
+            .panel { padding: 26px 20px; }
+            .svc-table { display: block; overflow-x: auto; }
+        }
+    </style>
+</head>
+<body>
+    <header class="nav">
+        <div class="container nav-inner">
+            <a href="index.html" class="brand">
+                <img src="assets/logo.png" alt="Karigar logo" />
+                <span class="brand-name">Karigar</span>
+            </a>
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html#features">Features</a>
+                <a href="index.html#how">How it works</a>
+                <a href="privacy-policy.html">Privacy</a>
+                <a href="delete-account.html">Delete Account</a>
+                <a href="https://play.google.com/store/apps/details?id=com.karigarpro.pro" class="btn" target="_blank" rel="noopener noreferrer">Get the App</a>
+            </nav>
+            <button class="hamburger" aria-label="Toggle menu" onclick="document.getElementById('navLinks').classList.toggle('open')">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <span class="eyebrow">Privacy &amp; Data</span>
+            <h1>Privacy Policy</h1>
+            <p>How Karigar collects, uses, stores, and protects information when you book a home service or work as a karigar.</p>
+        </div>
+    </section>
+
+    <div class="meta-strip">
+        <span class="meta-chip"><strong>Effective:</strong> 18 December 2026</span>
+        <span class="meta-chip"><strong>Last updated:</strong> 18 December 2026</span>
+        <span class="meta-chip"><strong>App:</strong> Karigar (Android)</span>
+    </div>
+
+    <main class="layout">
+        <aside class="toc" aria-label="Table of contents">
+            <h4>On this page</h4>
+            <ol>
+                <li><a href="#info-we-collect">Information We Collect</a></li>
+                <li><a href="#how-we-use">How We Use Your Info</a></li>
+                <li><a href="#sharing">Sharing &amp; Disclosure</a></li>
+                <li><a href="#third-parties">Third-Party Services</a></li>
+                <li><a href="#permissions">Device Permissions</a></li>
+                <li><a href="#storage">Storage &amp; Security</a></li>
+                <li><a href="#retention">Data Retention</a></li>
+                <li><a href="#your-rights">Your Rights</a></li>
+                <li><a href="#delete-account">Account Deletion</a></li>
+                <li><a href="#children">Children's Privacy</a></li>
+                <li><a href="#changes">Policy Changes</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+            </ol>
+        </aside>
+
+        <div class="content">
+            <section class="panel intro">
+                <p>
+                    This Privacy Policy describes how <strong>Karigar</strong> ("we", "us", "our",
+                    or the "App") collects, uses, stores, and protects information when you use our
+                    mobile application. Karigar helps customers find and book nearby home-service
+                    professionals (karigars) and helps those professionals receive and complete jobs.
+                </p>
+                <p>
+                    By downloading, installing, or using Karigar, you agree to the practices described
+                    in this Privacy Policy. If you do not agree, please do not use the App.
+                </p>
+                <div class="callout info">
+                    <strong>Plain-English summary:</strong> We need your mobile number to sign you in,
+                    and your location or address to show nearby karigars and complete bookings. Workers
+                    who register also submit profile details and identity documents for verification.
+                    We do not sell personal data, and you can request account deletion anytime.
+                </div>
+            </section>
+
+            <section class="panel">
+                <h2 id="info-we-collect" data-num="1">Information We Collect</h2>
+                <h3>a. Information you provide directly</h3>
+                <ul>
+                    <li><strong>Mobile number:</strong> used to sign in with a one-time code (OTP). This is the account identity.</li>
+                    <li><strong>Display name and profile photo:</strong> optional for customers; used on bookings, chat, and reviews. Karigars set a work profile photo shown on listings.</li>
+                    <li><strong>Service address:</strong> where you want the job done, including a searched address or a point you confirm on the map.</li>
+                    <li><strong>Booking details:</strong> category, date, time, notes, price shown on the profile, and an optional voice note.</li>
+                    <li><strong>Chat messages:</strong> messages between a customer and a karigar about a job.</li>
+                    <li><strong>Reviews:</strong> star rating and written feedback after a job.</li>
+                    <li><strong>Karigar registration:</strong> full name, categories, experience, city, working address and radius, hours and calendar, rates, bio, portfolio photos of past work, and identity document images (such as Aadhaar and PAN) submitted for verification.</li>
+                    <li><strong>Support communications:</strong> messages you send us by email, and prompts you send to the in-app assistant.</li>
+                </ul>
+                <h3>b. Information collected automatically</h3>
+                <ul>
+                    <li><strong>Location:</strong> approximate or precise location when you choose “use my current location”, when a karigar is online so nearby matching can work, and while a karigar is travelling to a booked job so the customer can see live progress.</li>
+                    <li><strong>Device &amp; technical info:</strong> device model, operating system, app version, language, and crash logs.</li>
+                    <li><strong>Push token:</strong> so we can send booking and job alerts to your device.</li>
+                    <li><strong>Usage data:</strong> features used, in aggregated form, to keep the App reliable.</li>
+                </ul>
+                <div class="callout">
+                    <strong>We do not collect</strong> your contacts list or payment card numbers. Identity documents are collected only from karigars who choose to register for verification. We do not sell personal data.
+                </div>
+            </section>
+
+            <section class="panel">
+                <h2 id="how-we-use" data-num="2">How We Use Your Information</h2>
+                <ul>
+                    <li>Create and secure your account with a mobile OTP.</li>
+                    <li>Show karigars who work near the customer’s service area.</li>
+                    <li>Let customers book a slot, and let karigars accept, travel to, and complete jobs.</li>
+                    <li>Deliver chat, voice notes, live map status, work-start codes, reminders, and reviews.</li>
+                    <li>Review karigar applications and identity documents before marking a profile verified.</li>
+                    <li>Send SMS and push notifications about verification codes and jobs.</li>
+                    <li>Answer questions in the in-app assistant.</li>
+                    <li>Diagnose crashes, improve the App, respond to support, and comply with law.</li>
+                </ul>
+            </section>
+
+            <section class="panel">
+                <h2 id="sharing" data-num="3">Sharing &amp; Disclosure</h2>
+                <p>Other users see only what the service needs to work:</p>
+                <ul>
+                    <li><strong>Customers</strong> see a karigar’s public profile: name, photo, categories, rates, working area, ratings, reviews, and portfolio photos.</li>
+                    <li><strong>A karigar you book</strong> sees your name, phone number, job address, schedule, notes, and voice note so they can do the job.</li>
+                    <li><strong>Service providers</strong> listed in Section 4 process data on our behalf.</li>
+                    <li><strong>Legal authorities</strong> when required by law or to protect users’ safety.</li>
+                </ul>
+                <p>Identity document images are used for verification by our team. They are not shown on public listings. We <strong>do not</strong> sell, rent, or trade your personal information.</p>
+            </section>
+
+            <section class="panel">
+                <h2 id="third-parties" data-num="4">Third-Party Services</h2>
+                <table class="svc-table">
+                    <thead>
+                        <tr><th>Service</th><th>Purpose</th><th>Data shared</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Google Firebase (Auth, Firestore, Storage, Cloud Functions)</td>
+                            <td>Accounts, bookings, chat, profiles, photos, and documents</td>
+                            <td>Phone number, profile, bookings, messages, files you upload</td>
+                        </tr>
+                        <tr>
+                            <td>Google Maps</td>
+                            <td>Address search and the live job map</td>
+                            <td>Address queries and map coordinates</td>
+                        </tr>
+                        <tr>
+                            <td>Expo push notifications</td>
+                            <td>Job and booking alerts on your device</td>
+                            <td>Push token and notification content</td>
+                        </tr>
+                        <tr>
+                            <td>SMS gateway (MSG91 or Twilio, when enabled)</td>
+                            <td>OTP codes and job SMS</td>
+                            <td>Mobile number and message text</td>
+                        </tr>
+                        <tr>
+                            <td>DeepSeek</td>
+                            <td>Replies from the in-app assistant</td>
+                            <td>The messages you type in that chat, plus nearby listing summaries when the App includes them</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>
+                    See the
+                    <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>,
+                    <a href="https://expo.dev/privacy" target="_blank" rel="noopener">Expo Privacy Policy</a>,
+                    and
+                    <a href="https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html" target="_blank" rel="noopener">DeepSeek Privacy Policy</a>.
+                </p>
+            </section>
+
+            <section class="panel">
+                <h2 id="permissions" data-num="5">Device Permissions</h2>
+                <ul>
+                    <li><strong>Location:</strong> to set your service area, match nearby karigars, and share a karigar’s position during an active job.</li>
+                    <li><strong>Camera and photos:</strong> to upload a profile picture, work photos, and verification documents.</li>
+                    <li><strong>Microphone:</strong> to record an optional voice note on a booking.</li>
+                    <li><strong>Notifications:</strong> to alert you about jobs, reminders, and booking updates.</li>
+                    <li><strong>Internet:</strong> to sync accounts, listings, chat, and maps.</li>
+                </ul>
+                <p>You can deny a permission in Android settings. Features that depend on it (for example live matching or photo upload) will not work until you allow it.</p>
+            </section>
+
+            <section class="panel">
+                <h2 id="storage" data-num="6">Data Storage &amp; Security</h2>
+                <p>
+                    Account, booking, chat, and file data are stored on Google Cloud / Firebase
+                    with encryption in transit (HTTPS/TLS) and encryption at rest. Some preferences,
+                    such as language and a guest service area, stay on your device until you sign in
+                    or clear app data.
+                </p>
+                <p>
+                    Aadhaar, PAN, and similar document images are stored in Firebase Storage and are
+                    limited to verification. Treat registration as a choice to share those documents
+                    with us for that purpose.
+                </p>
+            </section>
+
+            <section class="panel">
+                <h2 id="retention" data-num="7">Data Retention</h2>
+                <ul>
+                    <li>Cloud data is kept while your account is active so bookings, chat, and profiles keep working.</li>
+                    <li>Location pings for an online karigar are updated while they are available and stopped when they go offline.</li>
+                    <li>After account deletion, personal data is removed within 30 days, except where we must keep a record for legal, safety, or fraud-prevention reasons.</li>
+                    <li>Ratings already shown on a profile may remain in anonymized form (without your name and photo) so other users’ scores stay accurate.</li>
+                </ul>
+            </section>
+
+            <section class="panel">
+                <h2 id="your-rights" data-num="8">Your Rights</h2>
+                <p>Depending on your location, you may have the right to access, correct, export, or delete your personal data. Contact us at <a href="mailto:pktiwari110487@gmail.com">pktiwari110487@gmail.com</a> to exercise these rights. You can also update your name, photo, and (for karigars) work profile inside the App.</p>
+            </section>
+
+            <section class="panel">
+                <h2 id="delete-account" data-num="9">Account Deletion</h2>
+                <p>
+                    You can request deletion of your Karigar account and associated cloud data at any
+                    time. See our <a href="delete-account.html">Delete Account</a> page for step-by-step
+                    instructions. Requests are processed within 30 days.
+                </p>
+            </section>
+
+            <section class="panel">
+                <h2 id="children" data-num="10">Children's Privacy</h2>
+                <p>
+                    Karigar is a home-services marketplace for adults. It is not directed at children
+                    under 13, and we do not knowingly collect personal information from children. If
+                    you believe a child has created an account, contact us and we will delete it.
+                </p>
+            </section>
+
+            <section class="panel">
+                <h2 id="changes" data-num="11">Policy Changes</h2>
+                <p>We may update this Privacy Policy from time to time. We will post the revised policy on this page and update the "Last updated" date. Continued use of the App after changes means you accept the updated policy.</p>
+            </section>
+
+            <section class="panel">
+                <h2 id="contact" data-num="12">Contact Us</h2>
+                <div class="contact-card">
+                    <div>
+                        <h3>Questions about privacy?</h3>
+                        <p>Karigar Team — pktiwari110487@gmail.com</p>
+                    </div>
+                    <a class="btn" href="mailto:pktiwari110487@gmail.com">Email Us</a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="copyright">&copy; <span id="year">2026</span> Karigar. All rights reserved. · <a href="privacy-policy.html">Privacy Policy</a> · <a href="delete-account.html">Delete Account</a></div>
+        </div>
+    </footer>
+    <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
